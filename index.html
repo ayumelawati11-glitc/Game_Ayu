@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jalur Kampus – Gim Edukasi BK</title>
+<meta name="claude:search" content="Gim edukasi Bimbingan dan Konseling untuk siswa Fase F. Pemain menyelesaikan tiga misi: menjodohkan ciri, menyeret nama kampus ke jenisnya, dan memilih jalur untuk skenario siswa. Tampilan peta jalur berwarna biru dan kuning. Mirip gim kuis pilihan karier.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;600&display=swap">
+<style>
+:root{--bg:#eaf1f6;--card:#fff;--ink:#14213d;--mut:#4c5b73;--line:#c9d6e2;--acc:#f2a900;--accink:#14213d;--ok:#1f8a70;--okbg:#d9f2ea;--no:#c0392b;--nobg:#fbe0dc;--c0:#7b4ed1;--c1:#e0712b;--c2:#1c7ed6;--c3:#1f8a70;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1626;--card:#18243b;--ink:#eef3fa;--mut:#9fb0c8;--line:#2e3f5e;--okbg:#14382f;--nobg:#47201c;--no:#ff8f82;--ok:#4fd1ab}}
+:root[data-theme="dark"]{--bg:#0e1626;--card:#18243b;--ink:#eef3fa;--mut:#9fb0c8;--line:#2e3f5e;--okbg:#14382f;--nobg:#47201c;--no:#ff8f82;--ok:#4fd1ab}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Figtree,system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem}
+main{max-width:880px;margin:0 auto;padding:16px}
+section[hidden]{display:none}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:22px}
+.hero{text-align:left;padding:28px 22px}
+.hero h1{font-size:clamp(2rem,7vw,3.4rem);font-weight:800}
+.btn{font:700 1rem "Bricolage Grotesque",sans-serif;background:var(--acc);color:var(--accink);border:0;border-radius:12px;padding:13px 24px;cursor:pointer;margin-top:14px}
+.btn:focus-visible,.chip:focus-visible,.bk:focus-visible,.opt:focus-visible{outline:3px solid var(--c2);outline-offset:2px}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.trail{display:flex;align-items:center;margin:18px 0 6px}
+.stop{width:34px;height:34px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font:800 .9rem "Bricolage Grotesque";background:var(--card);flex:none}
+.stop.on{background:var(--acc);border-color:var(--acc);color:#14213d}
+.stop.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.seg{flex:1;height:0;border-top:3px dashed var(--line)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:14px}
+.type{border-radius:14px;padding:12px 14px;border:2px solid var(--line);border-left-width:8px;background:var(--card)}
+.type b{display:block;font-family:"Bricolage Grotesque";font-size:1.05rem}
+.type span{font-size:.9rem;color:var(--mut)}
+.t0{border-left-color:var(--c0)}.t1{border-left-color:var(--c1)}.t2{border-left-color:var(--c2)}.t3{border-left-color:var(--c3)}
+ul.how{padding-left:1.2rem}ul.how li{margin:.4rem 0}
+.hud{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:600;color:var(--mut);margin-bottom:6px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:52px;padding:12px;border:2px dashed var(--line);border-radius:14px;margin:12px 0}
+.chip{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:8px 12px;font:600 .93rem Figtree,sans-serif;cursor:grab;color:var(--ink);text-align:left;touch-action:manipulation}
+.chip.sel{background:var(--acc);color:#14213d;border-color:var(--acc)}
+.chip.no{background:var(--nobg);border-color:var(--no);animation:sh .35s}
+.chip.ok{background:var(--okbg);border-color:var(--ok);cursor:default}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.bks{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.bk{border:2px solid var(--line);border-top-width:8px;border-radius:14px;padding:10px;min-height:120px;background:var(--card);cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.bk h3{font-size:1rem;margin-bottom:6px}
+.bk.over{background:var(--okbg)}
+.bk .in{display:flex;flex-direction:column;gap:6px}
+.bk .chip{font-size:.85rem;cursor:default}
+.fb{min-height:1.6em;font-weight:600;margin:10px 0 0}
+.fb.g{color:var(--ok)}.fb.b{color:var(--no)}
+.q{font:700 1.2rem "Bricolage Grotesque";margin:10px 0}
+.opts{display:grid;gap:10px}
+.opt{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:12px 14px;text-align:left;font:600 1rem Figtree,sans-serif;cursor:pointer}
+.opt.ok{background:var(--okbg);border-color:var(--ok)}.opt.no{background:var(--nobg);border-color:var(--no)}
+.bar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.res{display:grid;gap:14px;margin:16px 0}
+.res div b{display:flex;justify-content:space-between}
+.big{font:800 clamp(4rem,18vw,7rem)/1 "Bricolage Grotesque";color:var(--acc)}
+.badge{display:inline-block;background:var(--ink);color:var(--bg);border-radius:999px;padding:6px 16px;font:700 1.05rem "Bricolage Grotesque"}
+.note{background:var(--bg);border-radius:12px;padding:12px 14px;margin-top:12px;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="trail" id="trail" aria-label="Peta misi"></div>
+
+<section id="s-open" class="card hero">
+  <h1>Jalur Kampus</h1>
+  <p>Setelah lulus SMA/SMK, ke mana langkahmu? Ada banyak jalan: sekolah kedinasan, politeknik, universitas, atau PTKIN. Selesaikan tiga misi untuk mengenali arah dan jenjang pendidikan lanjutanmu.</p>
+  <div class="types">
+    <div class="type t0"><b>Sekolah Kedinasan</b><span>Di bawah kementerian atau lembaga negara</span></div>
+    <div class="type t1"><b>Politeknik</b><span>Vokasi, banyak praktik, siap kerja</span></div>
+    <div class="type t2"><b>Universitas</b><span>Akademik, teori, dan penelitian</span></div>
+    <div class="type t3"><b>PTKIN</b><span>Perguruan tinggi keagamaan Islam negeri</span></div>
+  </div>
+  <button class="btn" onclick="show('s-how')">Mulai petualangan</button>
+</section>
+
+<section id="s-how" class="card" hidden>
+  <h2>Cara bermain</h2>
+  <ul class="how">
+    <li><b>Misi 1, Jodohkan Ciri:</b> seret kartu ciri ke jenis perguruan tinggi yang tepat.</li>
+    <li><b>Misi 2, Kelompokkan Kampus:</b> seret nama kampus ke jenisnya.</li>
+    <li><b>Misi 3, Pilih Jalurmu:</b> jawab 5 skenario siswa.</li>
+    <li>Di layar sentuh, ketuk kartu dulu, lalu ketuk kotak tujuannya.</li>
+    <li>Tiap jawaban benar di percobaan pertama bernilai 1 poin. Skor akhir 0 sampai 100.</li>
+  </ul>
+  <div class="note"><b>Jenjang pendidikan tinggi:</b> D3 (Ahli Madya), D4 (Sarjana Terapan), S1 (Sarjana), S2 (Magister), S3 (Doktor).</div>
+  <button class="btn" onclick="startSort(0)">Masuk Misi 1</button>
+</section>
+
+<section id="s-sort" class="card" hidden>
+  <div class="hud"><span id="mt"></span><span id="mp"></span></div>
+  <h2 id="mh"></h2>
+  <p id="md" style="color:var(--mut);margin:0"></p>
+  <div class="pool" id="pool"></div>
+  <div class="bks" id="bks"></div>
+  <p class="fb" id="fb" aria-live="polite"></p>
+  <button class="btn" id="nx" disabled>Lanjut</button>
+</section>
+
+<section id="s-quiz" class="card" hidden>
+  <div class="hud"><span>Misi 3 · Pilih Jalurmu</span><span id="qp"></span></div>
+  <div class="q" id="qq"></div>
+  <div class="opts" id="qo"></div>
+  <p class="fb" id="qf" aria-live="polite"></p>
+  <button class="btn" id="qn" disabled>Lanjut</button>
+</section>
+
+<section id="s-res" class="card" hidden>
+  <h2>Hasil akhir</h2>
+  <p>Ini ringkasan petualanganmu di tiap misi.</p>
+  <div class="res" id="res"></div>
+  <div class="note" id="tip"></div>
+  <button class="btn" onclick="show('s-score')">Lihat skor akhir</button>
+</section>
+
+<section id="s-score" class="card hero" hidden>
+  <h2>Skor akhir</h2>
+  <div class="big" id="sc">0</div>
+  <span class="badge" id="bd"></span>
+  <p id="sm"></p>
+  <button class="btn" onclick="restart()">Main lagi</button>
+</section>
+</main>
+
+<script>
+var CATS=[["Sekolah Kedinasan","t0","var(--c0)"],["Politeknik","t1","var(--c1)"],["Universitas","t2","var(--c2)"],["PTKIN","t3","var(--c3)"]];
+var SORT=[
+{h:"Misi 1 · Jodohkan Ciri",d:"Seret setiap ciri ke jenis perguruan tinggi yang cocok.",
+ i:[["Lulusannya berpeluang menjadi ASN di kementerian atau lembaga",0],["Pendidikan vokasi dengan porsi praktik lebih banyak dari teori",1],["Program sarjana akademik dengan banyak fakultas",2],["Berada di bawah Kementerian Agama",3],["Umumnya ada ikatan dinas setelah lulus",0],["Lulusan D3 atau D4 Sarjana Terapan yang siap kerja",1],["Menekankan teori dan penelitian, bisa lanjut S2 dan S3",2],["Memadukan ilmu agama Islam dengan ilmu umum",3]]},
+{h:"Misi 2 · Kelompokkan Kampus",d:"Seret nama kampus ke jenis yang tepat.",
+ i:[["PKN STAN",0],["IPDN",0],["Politeknik Negeri Bandung",1],["Politeknik Negeri Jakarta",1],["Universitas Indonesia",2],["Universitas Gadjah Mada",2],["UIN Syarif Hidayatullah Jakarta",3],["UIN Sunan Kalijaga",3]]}];
+var QZ=[
+{q:"Rina suka praktik di bengkel dan ingin cepat bekerja di industri setelah lulus. Jalur yang paling cocok?",o:["Politeknik","Universitas","PTKIN"],a:0,e:"Politeknik menekankan praktik dan keahlian terapan, jadi lulusannya siap kerja."},
+{q:"Dimas ingin mengabdi sebagai aparatur negara di kementerian dengan pembinaan dari instansi. Pilihan terbaik?",o:["Politeknik","Sekolah Kedinasan","Universitas"],a:1,e:"Sekolah kedinasan dibina kementerian atau lembaga dan membuka jalan menjadi ASN."},
+{q:"Salsa bercita-cita menjadi peneliti dan dosen, dan berencana lanjut S2 lalu S3. Ia sebaiknya memilih…",o:["Sekolah Kedinasan","Politeknik","Universitas"],a:2,e:"Universitas fokus pada keilmuan akademik dan penelitian, jalur yang mulus ke S2 dan S3."},
+{q:"Fikri ingin mendalami hukum Islam sekaligus ilmu umum di kampus negeri. Pilihannya?",o:["PTKIN","Politeknik","Sekolah Kedinasan"],a:0,e:"PTKIN seperti UIN dan IAIN memadukan ilmu keislaman dengan ilmu umum."},
+{q:"Urutan jenjang pendidikan tinggi dari yang terendah ke tertinggi yang benar adalah…",o:["S1, D3, S3, S2","D3, S1, S2, S3","S2, S1, D3, S3"],a:1,e:"Urutannya D3, lalu S1 (atau D4), S2 Magister, dan S3 Doktor."}];
+var NAMES=["Misi 1","Misi 2","Misi 3"],TOT=[8,8,5];
+var pts,cur,sel,placed,missed,qi,qfirst;
+var $=function(i){return document.getElementById(i)};
+function trail(n){var h="";for(var k=0;k<3;k++){h+=(k?'<div class="seg"></div>':'')+'<div class="stop '+(k<n?'done':k==n?'on':'')+'">'+(k<n?'✓':k+1)+'</div>'}$("trail").innerHTML=h}
+function show(id){document.querySelectorAll("main>section").forEach(function(s){s.hidden=s.id!==id});scrollTo(0,0);
+ trail(id=="s-sort"?cur:id=="s-quiz"?2:id=="s-res"||id=="s-score"?3:-1)}
+function restart(){pts=[0,0,0];show("s-open")}
+pts=[0,0,0];
+
+function startSort(n){
+ cur=n;sel=null;placed=0;missed={};var D=SORT[n];
+ show("s-sort");
+ $("mt").textContent=D.h;$("mh").textContent=n==0?"Ciri apa ini?":"Kampus apa ini?";$("md").textContent=D.d;
+ $("fb").textContent="";$("fb").className="fb";$("nx").disabled=true;
+ $("nx").textContent=n==0?"Lanjut ke Misi 2":"Lanjut ke Misi 3";
+ $("nx").onclick=function(){n==0?startSort(1):startQuiz()};
+ var pool=$("pool");pool.innerHTML="";
+ D.i.forEach(function(it,ix){
+  var c=document.createElement("button");c.className="chip";c.textContent=it[0];c.draggable=true;c.id="c"+ix;
+  c.ondragstart=function(e){e.dataTransfer.setData("text/plain",ix);sel=ix};
+  c.onclick=function(){if(c.classList.contains("ok"))return;
+   document.querySelectorAll(".chip.sel").forEach(function(x){x.classList.remove("sel")});
+   sel=ix;c.classList.add("sel")};
+  pool.appendChild(c)});
+ var b=$("bks");b.innerHTML="";
+ CATS.forEach(function(ct,k){
+  var d=document.createElement("div");d.className="bk";d.tabIndex=0;d.setAttribute("role","button");
+  d.style.borderTopColor=ct[2];d.innerHTML="<h3>"+ct[0]+'</h3><div class="in"></div>';
+  d.ondragover=function(e){e.preventDefault();d.classList.add("over")};
+  d.ondragleave=function(){d.classList.remove("over")};
+  d.ondrop=function(e){e.preventDefault();d.classList.remove("over");var ix=e.dataTransfer.getData("text/plain");if(ix!=="")put(+ix,k,d)};
+  d.onclick=function(e){if(sel!==null)put(sel,k,d)};
+  d.onkeydown=function(e){if((e.key=="Enter"||e.key==" ")&&sel!==null){e.preventDefault();put(sel,k,d)}};
+  b.appendChild(d)});
+ upd();
+}
+function upd(){var n=SORT[cur].i.length;$("mp").textContent="Terpasang "+placed+"/"+n}
+function put(ix,k,box){
+ var c=$("c"+ix);if(!c||c.classList.contains("ok"))return;
+ var D=SORT[cur];sel=null;c.classList.remove("sel");
+ if(D.i[ix][1]===k){
+  c.classList.add("ok");c.draggable=false;c.onclick=null;c.ondragstart=null;
+  box.querySelector(".in").appendChild(c);placed++;
+  if(!missed[ix])pts[cur]++;
+  $("fb").textContent="Tepat! Masuk ke "+CATS[k][0]+".";$("fb").className="fb g";upd();
+  if(placed==D.i.length){$("fb").textContent="Misi selesai! Poinmu: "+pts[cur]+" dari "+D.i.length+".";$("nx").disabled=false}
+ }else{
+  missed[ix]=1;c.classList.add("no");setTimeout(function(){c.classList.remove("no")},600);
+  $("fb").textContent="Belum tepat. Pikirkan lagi ciri khasnya, lalu coba kotak lain.";$("fb").className="fb b";
+ }
+}
+
+function startQuiz(){cur=2;qi=0;show("s-quiz");ask()}
+function ask(){
+ var Q=QZ[qi];qfirst=true;
+ $("qp").textContent="Skenario "+(qi+1)+"/"+QZ.length;$("qq").textContent=Q.q;
+ $("qf").textContent="";$("qf").className="fb";$("qn").disabled=true;
+ $("qn").textContent=qi==QZ.length-1?"Lihat hasil akhir":"Skenario berikutnya";
+ $("qn").onclick=function(){if(qi==QZ.length-1)finish();else{qi++;ask()}};
+ var o=$("qo");o.innerHTML="";
+ Q.o.forEach(function(t,k){
+  var b=document.createElement("button");b.className="opt";b.textContent=t;
+  b.onclick=function(){
+   if(k==Q.a){b.classList.add("ok");if(qfirst)pts[2]++;
+    $("qf").textContent="Benar! "+Q.e;$("qf").className="fb g";$("qn").disabled=false;
+    o.querySelectorAll(".opt").forEach(function(x){x.disabled=true})}
+   else{qfirst=false;b.classList.add("no");b.disabled=true;
+    $("qf").textContent="Belum tepat. Baca lagi cita-cita tokohnya, lalu pilih jawaban lain.";$("qf").className="fb b"}};
+  o.appendChild(b)})
+}
+
+function finish(){
+ var tot=pts[0]+pts[1]+pts[2],all=TOT[0]+TOT[1]+TOT[2],sc=Math.round(tot/all*100);
+ var names=["Jodohkan Ciri","Kelompokkan Kampus","Pilih Jalurmu"],h="";
+ for(var k=0;k<3;k++)h+='<div><b><span>'+names[k]+'</span><span>'+pts[k]+'/'+TOT[k]+'</span></b><div class="bar"><i style="width:'+pts[k]/TOT[k]*100+'%"></i></div></div>';
+ $("res").innerHTML=h;
+ var low=0;for(k=1;k<3;k++)if(pts[k]/TOT[k]<pts[low]/TOT[low])low=k;
+ $("tip").textContent=sc==100?"Sempurna! Kamu sudah memahami semua jalur. Langkah berikutnya: cari tahu syarat dan jadwal seleksi di kampus impianmu."
+  :"Misi yang masih bisa kamu perkuat: "+names[low]+". Ulangi permainan untuk melatihnya.";
+ $("sc").textContent=sc;
+ $("bd").textContent=sc>=85?"Navigator Karier":sc>=60?"Penjelajah Handal":"Pemula Berani";
+ $("sm").textContent=sc>=85?"Kamu sudah paham arah dan jenjang pendidikan lanjutan. Diskusikan pilihanmu dengan guru BK."
+  :sc>=60?"Pemahamanmu sudah baik. Pelajari lagi perbedaan tiap jenis kampus, lalu konsultasikan dengan guru BK."
+  :"Ini awal yang baik. Main lagi untuk mengenali tiap jalur, dan tanyakan ke guru BK bila masih bingung.";
+ show("s-res");
+}
+trail(-1);
+</script>
+</body>
+</html>
